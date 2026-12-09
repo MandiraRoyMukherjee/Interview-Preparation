@@ -1,0 +1,47 @@
+We’ll build:
+
+✅ Autocomplete Search
+✅ Debounce API calls
+✅ Cancel previous requests
+✅ Handle loading + error
+✅ Keyboard navigation
+✅ Clean architecture
+
+Problem Statement
+
+Build an Autocomplete Search Component that:
+
+Takes user input
+
+Calls API with debounce (e.g. 300ms)
+
+Shows suggestions
+
+Handles loading & error
+
+Supports keyboard navigation (↑ ↓ Enter)
+
+Optimized for performance
+
+High-Level Design
+Functional Requirements
+
+Show suggestions based on input
+
+Debounce API calls
+
+Cancel previous request
+
+Highlight active item
+
+Select on click or Enter
+
+Non-Functional Requirements
+
+No unnecessary re-renders
+
+Cancel stale requests
+
+Scalable to large datasets
+
+Clean separation of concerns

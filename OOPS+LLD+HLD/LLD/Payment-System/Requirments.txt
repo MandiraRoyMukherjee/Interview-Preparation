@@ -1,0 +1,393 @@
+Requirements:
+
+Support multiple payment methods:
+UPI
+Credit Card
+Wallet
+User can:
+make payment
+validate payment details
+Add logging system
+Easily add new payment methods later
+Follow SOLID principles
+
+YOUR TASKS (VERY IMPORTANT)
+STEP 1
+
+Write requirements.
+
+STEP 2
+
+Identify:
+
+entities/classes
+relationships
+STEP 3
+
+Draw class diagram yourself.
+
+Even rough diagram is fine.
+
+STEP 4
+
+Identify:
+
+patterns used
+SOLID principles
+STEP 5
+
+Create folder structure.
+
+STEP 6
+
+Implement in TypeScript.
+
+WHAT YOU SHOULD THINK
+Which Pattern?
+Strategy Pattern
+
+Because:
+
+payment behavior changes dynamically
+Factory Pattern
+
+Because:
+
+object creation should be centralized
+Singleton
+
+For:
+
+Logger service
+
+Only one logger instance needed.
+
+Dependency Injection
+
+Inject strategy into PaymentService.
+
+payment-system/
+│
+├── strategies/
+│
+├── factory/
+│
+├── services/
+│
+├── logger/
+│
+├── interfaces/
+│
+├── models/
+│
+├── index.ts
+
+Expected Classes
+
+You should THINK and decide.
+
+But likely:
+
+PaymentStrategy
+UPIPayment
+CardPayment
+WalletPayment
+
+PaymentFactory
+PaymentService
+
+Logger
+
+Features You SHOULD Add
+1. Validation
+
+Example:
+
+UPI:
+
+upiId should contain @
+
+Card:
+
+card number length = 16
+
+Wallet:
+
+wallet balance check
+2. Logger Singleton
+
+Every payment logs:
+
+[LOG]: Payment successful
+3. Proper TypeScript
+
+Use:
+
+interfaces
+access modifiers
+constructor shorthand
+types
+
+User
+ ↓
+PaymentFactory
+ ↓
+UPIPayment object
+ ↓
+PaymentService
+ ↓
+validate()
+ ↓
+pay()
+ ↓
+Logger
+
+STEP-1:
+
+Functional Requirements
+
+Our system should:
+
+1. Support Multiple Payment Methods
+UPI
+Credit Card
+Wallet
+2. User Can Make Payment
+
+Example:
+
+pay(amount)
+3. Validate Payment Details
+
+Examples:
+
+Payment Type	Validation
+UPI	must contain @
+Card	16 digits
+Wallet	sufficient balance
+4. Add Logging
+
+Every payment should log:
+
+Payment success/failure
+5. Easy to Add New Payment Methods
+
+Example:
+
+PayPal
+Crypto
+NetBanking
+
+without changing existing code heavily.
+
+Non Functional Requirements
+
+VERY important in interviews.
+
+1. Scalable
+
+Easy to add new payment types.
+
+2. Maintainable
+
+Code should be modular.
+
+3. Loosely Coupled
+
+Services should not depend directly on concrete classes.
+
+4. Extensible
+
+Should follow SOLID principles.
+
+STEP 2 — Identify Entities / Classes
+
+Now think:
+
+What are the main objects in system?
+Main Classes
+1. PaymentStrategy
+
+Common contract/interface.
+
+Every payment type must:
+
+validate()
+pay()
+2. UPIPayment
+
+Handles:
+
+UPI validation
+UPI payment
+3. CardPayment
+
+Handles:
+
+card validation
+card payment
+4. WalletPayment
+
+Handles:
+
+wallet balance
+wallet payment
+5. PaymentFactory
+
+Creates payment objects dynamically.
+
+6. PaymentService
+
+Main business logic.
+
+Uses payment strategy.
+
+7. Logger
+
+Singleton logger service.
+
+Relationships
+
+VERY IMPORTANT.
+
+PaymentService HAS-A PaymentStrategy
+Composition + DI
+UPIPayment IS-A PaymentStrategy
+Inheritance/Implementation
+
+Same for:
+
+CardPayment
+WalletPayment
+PaymentFactory creates payment objects
+Factory Pattern
+PaymentService uses Logger
+Composition
+
+                   +----------------------+
+                   |   PaymentStrategy    |
+                   +----------------------+
+                   | + validate()         |
+                   | + pay(amount)        |
+                   +----------------------+
+                              ▲
+         ┌────────────────────┼────────────────────┐
+         │                    │                    │
+         │                    │                    │
+
+ +----------------+   +----------------+   +----------------+
+ |   UPIPayment   |   |  CardPayment   |   | WalletPayment  |
+ +----------------+   +----------------+   +----------------+
+ | + validate()   |   | + validate()   |   | + validate()   |
+ | + pay()        |   | + pay()        |   | + pay()        |
+ +----------------+   +----------------+   +----------------+
+
+
+
+                 +----------------------+
+                 |    PaymentFactory    |
+                 +----------------------+
+                 | + createPayment()    |
+                 +----------------------+
+                              |
+                              | creates
+                              ▼
+
+
+                 +----------------------+
+                 |    PaymentService    |
+                 +----------------------+
+                 | - strategy           |
+                 | - logger             |
+                 +----------------------+
+                 | + processPayment()   |
+                 +----------------------+
+                              |
+                              | uses
+                              ▼
+
+                 +----------------------+
+                 |       Logger         |
+                 +----------------------+
+                 | - instance           |
+                 +----------------------+
+                 | + log()              |
+                 | + getInstance()      |
+                 +----------------------+
+
+
+STEP 4 — Identify Patterns + SOLID
+
+VERY important in interviews.
+
+Patterns Used
+Pattern	Why Used
+Strategy	Payment behavior changes
+Factory	Centralized object creation
+Singleton	One logger instance
+DI	Loose coupling
+SOLID Principles
+S → Single Responsibility
+
+Each class has one job.
+
+Class	Responsibility
+UPIPayment	UPI logic
+Logger	Logging
+Factory	Object creation
+Service	Business flow
+O → Open Closed
+
+Easy to add:
+
+PayPal
+Crypto
+
+without modifying existing service.
+
+L → Liskov
+
+All payment types can replace PaymentStrategy.
+
+I → Interface Segregation
+
+Small focused interface.
+
+D → Dependency Inversion
+
+PaymentService depends on abstraction:
+
+PaymentStrategy             
+
+
+payment-system/
+│
+├── interfaces/
+│   └── PaymentStrategy.ts
+│
+├── strategies/
+│   ├── UPIPayment.ts
+│   ├── CardPayment.ts
+│   └── WalletPayment.ts
+│
+├── factory/
+│   └── PaymentFactory.ts
+│
+├── services/
+│   └── PaymentService.ts
+│
+├── logger/
+│   └── Logger.ts
+│
+├── index.ts
+│
+├── package.json
+├── tsconfig.json
+
+| Folder     | Responsibility    |
+| ---------- | ----------------- |
+| interfaces | contracts         |
+| strategies | payment behaviors |
+| factory    | object creation   |
+| services   | business logic    |
+| logger     | shared singleton  |

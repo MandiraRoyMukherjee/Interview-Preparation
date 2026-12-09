@@ -1,0 +1,92 @@
+Design a Notification System.
+
+Requirements:
+
+Send notification
+Support:
+Email
+SMS
+Push notification
+Easily add new notification types later
+Avoid if-else everywhere
+Follow SOLID principles
+
+
+Which Pattern?
+Strategy Pattern
+
+because behavior changes dynamically.
+
+Need Factory?
+
+YES ✅
+
+To create notification strategy dynamically.
+
+Need DI?
+
+YES ✅
+
+Inject strategy into service.
+
+Need OCP?
+
+YES ✅
+
+New notification types should be added easily.
+
+NotificationStrategy
+      ↑
+ ┌─────────────┐
+Email    SMS   Push
+
+      ↓
+NotificationFactory
+
+      ↓
+NotificationService
+
+| Folder     | Responsibility              |
+| ---------- | --------------------------- |
+| strategies | Notification behaviors      |
+| factory    | Create notification objects |
+| services   | Business logic              |
+| index.js   | Entry point                 |
+
+
+Step 1
+
+Create interface/base class:
+
+Notification
+
+Method:
+
+send(message)
+Step 2
+
+Create:
+
+EmailNotification
+SMSNotification
+PushNotification
+Step 3
+
+Create:
+
+NotificationFactory
+Step 4
+
+Create:
+
+NotificationService
+
+Use:
+
+dependency injection
+Step 5
+
+Call:
+
+notify("email", "Hello")
+

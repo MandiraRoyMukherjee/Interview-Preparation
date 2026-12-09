@@ -1,0 +1,194 @@
+STEP 1 — Requirements
+Functional Requirements
+
+System should:
+
+park vehicle
+remove vehicle
+generate ticket
+support:
+CAR
+BIKE
+TRUCK
+track free/occupied slots
+Non Functional Requirements
+scalable
+maintainable
+extensible
+loosely coupled
+
+STEP 2 — Main Entities
+Core Models
+| Entity       | Responsibility  |
+| ------------ | --------------- |
+| Vehicle      | vehicle details |
+| ParkingSlot  | slot state      |
+| ParkingFloor | group of slots  |
+| ParkingLot   | overall system  |
+| Ticket       | parking ticket  |
+
+
+| Class        | Responsibility          |
+| ------------ | ----------------------- |
+| Vehicle      | vehicle information     |
+| ParkingSlot  | one parking slot        |
+| ParkingFloor | group of slots          |
+| ParkingLot   | complete parking system |
+| Ticket       | parking ticket          |
+
+| Enum        | Purpose          |
+| ----------- | ---------------- |
+| VehicleType | CAR, BIKE, TRUCK |
+
+
+ParkingLot
+    1
+    |
+    | HAS-A
+    |
+    *
+ParkingFloor
+    1
+    |
+    | HAS-A
+    |
+    *
+ParkingSlot
+    1
+    |
+    | HAS-A
+    |
+   0..1
+Vehicle
+
+
+Ticket
+  |
+  | HAS-A
+  |
+  ---> Vehicle
+
+Ticket
+  |
+  | HAS-A
+  |
+  ---> ParkingSlot
+
+  | Relationship       | Type        | Multiplicity |
+| ------------------ | ----------- | ------------ |
+| ParkingLot → Floor | HAS-A       | 1 → many     |
+| Floor → Slot       | HAS-A       | 1 → many     |
+| Slot → Vehicle     | HAS-A       | 1 → 0..1     |
+| Ticket → Vehicle   | Association | 1 → 1        |
+| Ticket → Slot      | Association | 1 → 1        |
+
++------------------+
+|    Vehicle       |
++------------------+
+| plateNumber      |
+| vehicleType      |
++------------------+
+
+         ▲
+         |
+   uses inside
+
++------------------+
+|   ParkingSlot    |
++------------------+
+| slotNumber       |
+| vehicleType      |
+| isOccupied       |
+| parkedVehicle    |
++------------------+
+| parkVehicle()    |
+| removeVehicle()  |
++------------------+
+
+         ▲
+         |
+    contains
+
++------------------+
+|  ParkingFloor    |
++------------------+
+| floorNumber      |
+| slots[]          |
++------------------+
+| getAvailableSlot |
++------------------+
+
+         ▲
+         |
+    contains
+
++------------------+
+|   ParkingLot     |
++------------------+
+| floors[]         |
++------------------+
+| parkVehicle()    |
+| removeVehicle()  |
++------------------+
+
++------------------+
+|     Ticket       |
++------------------+
+| ticketId         |
+| vehicle          |
+| slot             |
++------------------+
+
+| Pattern                         | Why                     |
+| ------------------------------- | ----------------------- |
+| Singleton                       | one parking lot         |
+| Repository-style management     | floors/slots management |
+| Composition                     | lot → floor → slot      |
+| Strategy (future extensibility) | slot allocation         |
+
+STEP 5 — Patterns Used
+
+| Pattern                         | Why                     |
+| ------------------------------- | ----------------------- |
+| Singleton                       | one parking lot         |
+| Repository-style management     | floors/slots management |
+| Composition                     | lot → floor → slot      |
+| Strategy (future extensibility) | slot allocation         |
+
+STEP 6 — Folder Structure
+
+parking-lot/
+│
+├── enums/
+│   └── VehicleType.ts
+│
+├── models/
+│   ├── Vehicle.ts
+│   ├── ParkingSlot.ts
+│   ├── ParkingFloor.ts
+│   ├── ParkingLot.ts
+│   └── Ticket.ts
+│
+├── index.ts
+│
+├── package.json
+├── tsconfig.json
+
+
+ParkingLot Responsibilities
+manages floors
+allocates slots
+creates tickets
+Composition
+ParkingLot HAS-A Floors
+
+Allocation Flow
+Lot
+ ↓
+Find floor
+ ↓
+Find available slot
+ ↓
+Park vehicle
+ ↓
+Generate ticket

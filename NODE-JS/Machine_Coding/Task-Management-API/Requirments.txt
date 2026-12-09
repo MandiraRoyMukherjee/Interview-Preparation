@@ -1,0 +1,442 @@
+Features
+
+Signup
+Login
+JWT auth
+Protected routes
+Create Task
+Get Tasks
+Update Task
+Delete Task
+
+Do this exact order:
+
+Step 1
+
+Mock backend version
+(what we built)
+
+Step 2
+
+Convert same project to MongoDB
+
+Learn:
+
+mongoose schema
+create()
+findOne()
+updateOne()
+deleteOne()
+
+Schema Design
+name
+email
+password
+
+Each field:
+
+type
+required
+unique
+Indexing
+
+This:
+
+email: {
+   unique: true
+}
+
+creates a unique index.
+
+MongoDB internally:
+
+email_index
+
+Fast lookup.
+
+Referencing Concept
+
+This:
+
+userId: {
+   type: mongoose.Schema.Types.ObjectId,
+   ref: "User"
+}
+
+means:
+
+Task
+  →
+User
+
+Reference relationship.
+
+Like SQL foreign key.
+
+Embedding vs Referencing
+Referencing (Recommended)
+Task
+{
+   title,
+   userId
+}
+
+User stored separately.
+
+Good when:
+
+users many
+tasks many
+Embedding
+{
+  name:"Mandira",
+
+  tasks:[
+      {},
+      {},
+      {}
+  ]
+}
+
+Good for:
+
+small child collections
+read-heavy data
+
+Interview question favorite.
+
+CRUD Queries You'll Learn
+Signup
+create()
+await User.create({
+   name,
+   email,
+   password
+});
+
+Equivalent SQL:
+
+INSERT INTO users ...
+Login
+findOne()
+const user =
+   await User.findOne({ email });
+
+Equivalent SQL:
+
+SELECT *
+FROM users
+WHERE email = ?
+Get Tasks
+await Task.find({
+   userId
+});
+
+Equivalent SQL:
+
+SELECT *
+FROM tasks
+WHERE user_id = ?
+Update Task
+await Task.updateOne(
+  { _id: taskId },
+
+  {
+    title,
+    description,
+  }
+);
+
+Equivalent SQL:
+
+UPDATE tasks
+SET ...
+Delete Task
+await Task.deleteOne({
+   _id: taskId
+});
+
+Equivalent SQL:
+
+DELETE FROM tasks
+Better Update Pattern
+
+Instead of:
+
+updateOne()
+
+many companies prefer:
+
+findByIdAndUpdate()
+
+because it returns document.
+
+const task =
+ await Task.findByIdAndUpdate(
+   id,
+   updates,
+   { new: true }
+ );
+
+ Aggregation (Interview Favorite)
+
+Example:
+
+Tasks count per user.
+
+await Task.aggregate([
+  {
+    $group: {
+      _id: "$userId",
+      count: { $sum: 1 },
+    },
+  },
+]);
+
+Result:
+
+[
+ {
+   _id: user1,
+   count: 5
+ }
+]
+Populate (Mongo Join)
+await Task.find()
+  .populate("userId");
+
+Result:
+
+{
+   title:"Learn Node",
+
+   userId:{
+      _id:"123",
+      name:"Mandira",
+      email:"abc@gmail.com"
+   }
+}
+
+Equivalent to SQL JOIN.
+
+What Interviewers Usually Ask
+
+After CRUD, they often ask:
+
+How would you fetch user with tasks?
+
+Answer:
+
+populate()
+
+or
+
+aggregation lookup
+Why unique index on email?
+Fast lookup
+Prevent duplicates
+Embedding vs Referencing?
+
+Know pros/cons.
+
+How to count tasks?
+countDocuments()
+
+Version 2
+
+Add:
+
+populate()
+indexes
+aggregation
+pagination
+search
+
+Step 3
+
+Convert to PostgreSQL + Prisma
+
+Learn:
+
+SQL
+relations
+joins
+migrations
+
+Mock data does NOT teach:
+
+❌ Schema design
+❌ Relationships
+❌ Indexing
+❌ Aggregation
+❌ Query optimization
+❌ Real persistence
+❌ SQL joins
+❌ Transactions
+❌ Foreign keys
+❌ Mongoose/Prisma queries
+
+Database Concepts
+SQL
+
+joins
+indexing
+normalization
+transactions
+foreign keys
+
+MongoDB
+
+schema design
+embedding vs referencing
+aggregation
+indexing
+
+Final Folder Structure
+
+task-management-api/
+│
+├── src/
+│   ├── config/
+│   │   └── db.js
+│   │
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   └── taskController.js
+│   │
+│   ├── services/
+│   │   ├── authService.js
+│   │   └── taskService.js
+│   │
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   │
+│   ├── models/
+│   │   ├── userModel.js
+│   │   └── taskModel.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── taskRoutes.js
+│   │
+│   ├── utils/
+│   │   ├── jwt.js
+│   │   └── response.js
+│   │
+│   ├── app.js
+│   └── server.js
+│
+├── .env
+├── package.json
+└── README.md
+
+What Will Learn
+
+This project covers MOST backend machine coding concepts:
+
+✅ Express setup
+✅ REST APIs
+✅ Middleware
+✅ Route separation
+✅ JWT auth
+✅ Password hashing
+✅ Protected APIs
+✅ CRUD operations
+✅ Controller-service thinking
+✅ Mock DB vs real DB
+✅ Error handling
+✅ HTTP status codes
+
+| Package      | Purpose       |
+| ------------ | ------------- |
+| express      | API server    |
+| bcryptjs     | hash password |
+| jsonwebtoken | JWT auth      |
+| dotenv       | env variables |
+| nodemon      | auto restart  |
+
+Auth Service
+
+Business logic goes here.
+
+Auth Controller
+
+Controllers handle:
+
+req
+res
+status codes
+
+JWT Middleware
+
+Protected route middleware.
+
+
+Middleware Concept
+
+Middleware runs BEFORE controller.
+
+Flow:
+
+Request
+   ↓
+Middleware
+   ↓
+Controller
+   ↓
+Response
+
+HTTP request contains:
+
+Body
+Headers
+Params
+Query
+
+Headers contain metadata.
+
+Example:
+
+Content-Type: application/json
+Authorization: Bearer abc.xyz.123
+
+jwt.sign(
+   {
+      id: user.id,
+      email: user.email
+   },
+   secret
+)
+
+Payload was:
+
+{
+   id: 1,
+   email: "abc@gmail.com"
+}
+verify() Decodes It Back
+decoded = {
+   id: 1,
+   email: "abc@gmail.com",
+   iat: ...,
+   exp: ...
+}
+This Line
+req.user = decoded;
+
+MOST IMPORTANT LINE.
+
+We are attaching logged-in user info into request object.
+
+Now request becomes:
+
+req = {
+   headers: {},
+   body: {},
+   user: {
+      id: 1,
+      email: "abc@gmail.com"
+   }
+}
+
+<JWT_TOKEN>

@@ -1,0 +1,185 @@
+Initialize Project
+
+Run:
+
+npm init -y
+
+Creates:
+
+package.json
+
+Install TypeScript
+
+Run:
+
+npm install typescript ts-node @types/node --save-dev
+
+Create tsconfig
+
+Run:
+
+npx tsc --init
+
+Creates:
+
+tsconfig.json
+
+Create TypeScript File
+
+Create:
+
+index.ts
+
+Run TypeScript File
+
+Run:
+
+npx ts-node index.ts
+npx tsx index.ts
+
+QUESTION 1 — Class + Constructor + Access Modifier
+
+MOST important TS foundation.
+
+Problem
+
+Create a class:
+
+User
+
+Requirements:
+
+private password
+public name
+readonly id
+
+Methods:
+
+getUserDetails()
+changePassword()
+Concepts Covered
+Concept	Covered
+class	✅
+constructor	✅
+access modifier	✅
+readonly	✅
+methods	✅
+Expected Usage
+const user = new User(1, "Mandira", "1234");
+
+user.getUserDetails();
+
+user.changePassword("abcd");
+QUESTION 2 — Interface + Implements
+
+VERY important for Strategy Pattern.
+
+Problem
+
+Create interface:
+
+PaymentMethod
+
+Methods:
+
+pay(amount)
+validate()
+
+Create:
+
+UPIPayment
+CardPayment
+
+Both should implement interface.
+
+Concepts Covered
+Concept	Covered
+interface	✅
+implements	✅
+polymorphism	✅
+Expected Usage
+const payment: PaymentMethod =
+  new UPIPayment();
+
+payment.pay(500);
+QUESTION 3 — Enum + State Handling
+
+SUPER important for Parking Lot.
+
+Problem
+
+Create enum:
+
+OrderStatus
+
+Values:
+
+PENDING
+COMPLETED
+CANCELLED
+
+Create class:
+
+Order
+
+Methods:
+
+updateStatus()
+getStatus()
+Concepts Covered
+Concept	Covered
+enum	✅
+state management	✅
+encapsulation	✅
+QUESTION 4 — Generics
+
+VERY important in backend repositories.
+
+Problem
+
+Create generic class:
+
+Repository<T>
+
+Methods:
+
+add(item)
+getAll()
+
+Use it for:
+
+User
+Product
+Concepts Covered
+Concept	Covered
+generics	✅
+reusable architecture	✅
+repository pattern basics	✅
+Expected Usage
+const userRepo =
+ new Repository<User>();
+QUESTION 5 — Composition
+
+MOST important for Parking Lot.
+
+Problem
+
+Create:
+
+Engine class
+Car class
+
+Car HAS-A Engine.
+
+Methods:
+
+startCar()
+
+Engine should:
+
+startEngine()
+Concepts Covered
+Concept	Covered
+composition	✅
+HAS-A relationship	✅
+object collaboration	✅
