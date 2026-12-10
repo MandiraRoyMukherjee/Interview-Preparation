@@ -133,3 +133,35 @@ for (let word of words) {
 }
 
 console.log(longest);
+
+const products = [
+  { id: 1, name: "Laptop", category: "Electronics" },
+  { id: 2, name: "Mobile", category: "Electronics" },
+  { id: 1, name: "Laptop", category: "Electronics" },
+  { id: 3, name: "Keyboard", category: "Accessories" },
+  { id: 2, name: "Mobile", category: "Electronics" }
+];
+
+
+
+// Find duplicate products based on product ID. Write a JavaScript function to identify duplicate products in this
+// array:
+// const products = [ { id: 1, name: "Laptop", category: "Electronics" }, { id: 2, name: "Mobile", category:
+// "Electronics" }, { id: 1, name: "Laptop", category: "Electronics" }, { id: 3, name: "Keyboard", category:
+// "Accessories" }, { id: 2, name: "Mobile", category: "Electronics" } ];
+// Expected output:
+// [ { id: 1, name: "Laptop", category: "Electronics" }, { id: 1, name: "Laptop", category: "Electronics" }, {
+// id: 2, name: "Mobile", category: "Electronics" }, { id: 2, name: "Mobile", category: "Electronics" } ]
+function findDuplicates(products) {
+  const count = new Map();
+
+  // Step 1: Count occurrences of each ID
+  for (let product of products) {
+    count.set(product.id, (count.get(product.id) || 0) + 1);
+  }
+
+  // Step 2: Return products whose ID occurs more than once
+  return products.filter(product => count.get(product.id) > 1);
+}
+
+console.log(findDuplicates(products));
